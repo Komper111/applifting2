@@ -70,16 +70,19 @@ class FakeResponse:
 
 
 class FakeLLM:
-    """Stands in for AsyncOpenAI: returns scripted responses and records what it was sent."""
+    """Stands in for AsyncOpenAI: plays scripted responses or raises scripted errors, and records what it got."""
 
-    def __init__(self, script: list[FakeResponse] | None = None) -> None:
+    def __init__(self, script: list[FakeResponse | Exception] | None = None) -> None:
         self.script = list(script or [])
         self.calls: list[dict[str, Any]] = []
         self.responses = self
 
     async def create(self, **kwargs: Any) -> FakeResponse:
         self.calls.append({**kwargs, "input": list(kwargs["input"])})
-        return self.script.pop(0)
+        step = self.script.pop(0)
+        if isinstance(step, Exception):
+            raise step
+        return step
 
     def sent_text(self, call: int = 0) -> str:
         return json.dumps(self.calls[call]["input"], default=str)

@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from openai import AsyncOpenAI
 
-from weather_api import assistant, cities, weather
+from weather_api import assistant, cities, suggestions, weather
 from weather_api.config import Settings
 from weather_api.db import init_db
 from weather_api.errors import register_error_handlers
@@ -52,4 +52,5 @@ def create_app(
     app.include_router(weather.router)
     app.include_router(cities.router)
     app.include_router(assistant.router)
+    app.include_router(suggestions.router)
     return app

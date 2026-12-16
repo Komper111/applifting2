@@ -36,4 +36,5 @@ The API runs on http://localhost:8000 and its interactive docs on http://localho
 | `POST /cities`                             | Save a city                             |
 | `DELETE /cities/{id}` (`Authorization: Bearer <ADMIN_TOKEN>`) | Remove a saved city    |
 | `POST /chat` (`{"messages": [...]}`)        | Answer a conversation with the weather assistant (read-only tools) |
+| `GET /chat/suggestions`                    | Questions worth asking the assistant, written by the model from the saved cities' current weather (a new model call each time) |
 | `GET /health`                              | Health check                            |
