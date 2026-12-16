@@ -61,6 +61,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const getCities = (signal?: AbortSignal) => request<City[]>("/cities", { signal });
 
+// Questions the model suggests for the saved cities' current weather; generated anew on each call.
+export const getSuggestions = (signal?: AbortSignal) =>
+  request<{ questions: string[] }>("/chat/suggestions", { signal });
+
 export const sendChat = (messages: ChatMessage[]) =>
   request<{ reply: string }>("/chat", {
     method: "POST",
