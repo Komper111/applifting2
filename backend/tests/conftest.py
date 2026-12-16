@@ -102,14 +102,13 @@ def make_client(
     clients: list[TestClient] = []
 
     def make(*, with_llm: bool = True, **overrides: Any) -> TestClient:
-        settings = Settings(
-            _env_file=None,
-            openweather_api_key=OPENWEATHER_KEY,
-            admin_token=ADMIN_TOKEN,
-            openai_api_key=None,
-            database_path=str(tmp_path / "test.db"),
-            **overrides,
-        )
+        values: dict[str, Any] = {
+            "openweather_api_key": OPENWEATHER_KEY,
+            "admin_token": ADMIN_TOKEN,
+            "openai_api_key": None,
+            "database_path": str(tmp_path / "test.db"),
+        }
+        settings = Settings(_env_file=None, **(values | overrides))
         app = create_app(
             settings,
             weather_transport=httpx2.MockTransport(fake_openweather.handle),
