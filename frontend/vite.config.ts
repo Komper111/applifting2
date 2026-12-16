@@ -9,7 +9,7 @@ export default defineConfig({
     proxy: {
       // The browser calls /api/cities; the backend serves /cities.
       "/api": {
-        target: "http://localhost:8000",
+        target: process.env.API_PROXY_TARGET ?? "http://localhost:8000",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
       },
