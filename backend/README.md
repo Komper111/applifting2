@@ -4,7 +4,7 @@ The weather API and the weather assistant, built with FastAPI, SQLite and the Op
 
 ## Running it
 
-The assistant needs an OpenAI API key. Copy the example file and put the key in it:
+Configuration comes from the environment or `.env` (see `.env.example`). `OPENWEATHER_API_KEY` is required; without `OPENAI_API_KEY` the API runs and `/chat` answers 503. Copy the example file and fill it in:
 
 ```bash
 cp .env.example .env
@@ -34,6 +34,6 @@ The API runs on http://localhost:8000 and its interactive docs on http://localho
 | `GET /weather?city=Prague,CZ&units=metric` | Current weather for a city              |
 | `GET /cities`                              | Saved cities with their current weather |
 | `POST /cities`                             | Save a city                             |
-| `DELETE /cities/{id}?token=...`            | Remove a saved city                     |
-| `POST /chat`                               | Send a message to the weather assistant |
+| `DELETE /cities/{id}` (`Authorization: Bearer <ADMIN_TOKEN>`) | Remove a saved city    |
+| `POST /chat` (`{"messages": [...]}`)        | Answer a conversation with the weather assistant (read-only tools) |
 | `GET /health`                              | Health check                            |
