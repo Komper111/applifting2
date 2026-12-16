@@ -16,7 +16,8 @@ from pydantic import BaseModel, Field, ValidationError
 
 from weather_api.cities import list_cities_with_weather
 from weather_api.db import Db
-from weather_api.errors import AppError, UnavailableError, UpstreamError
+from weather_api.errors import AppError, UpstreamError
+from weather_api.llm import Llm
 from weather_api.weather import OpenWeatherClient, Units, WeatherClient
 
 logger = logging.getLogger(__name__)
@@ -121,10 +122,7 @@ class WeatherAssistant:
         return json.dumps({"error": f"Unknown tool: {name}"})
 
 
-def get_assistant(request: Request, weather_client: WeatherClient, db: Db) -> WeatherAssistant:
-    llm = request.app.state.llm
-    if llm is None:
-        raise UnavailableError("The assistant is not configured")
+def get_assistant(request: Request, llm: Llm, weather_client: WeatherClient, db: Db) -> WeatherAssistant:
     settings = request.app.state.settings
     return WeatherAssistant(llm, settings.openai_model, settings.assistant_max_tool_rounds, weather_client, db)
 
